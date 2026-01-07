@@ -1,0 +1,581 @@
+openapi: 3.0.3
+info:
+  title: PATRI-TECH API
+  version: 1.0.0
+  description: API do sistema de inventário patrimonial
+paths:
+  /api/bens/:
+    get:
+      operationId: bens_list
+      tags:
+      - bens
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Bem'
+          description: ''
+    post:
+      operationId: bens_create
+      tags:
+      - bens
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Bem'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Bem'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Bem'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bem'
+          description: ''
+  /api/bens/{id}/:
+    get:
+      operationId: bens_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - bens
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bem'
+          description: ''
+    put:
+      operationId: bens_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - bens
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Bem'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Bem'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Bem'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bem'
+          description: ''
+    patch:
+      operationId: bens_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - bens
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedBem'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedBem'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedBem'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bem'
+          description: ''
+    delete:
+      operationId: bens_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - bens
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/categorias/:
+    get:
+      operationId: categorias_list
+      tags:
+      - categorias
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Categoria'
+          description: ''
+    post:
+      operationId: categorias_create
+      tags:
+      - categorias
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Categoria'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Categoria'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Categoria'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Categoria'
+          description: ''
+  /api/check-auth/:
+    get:
+      operationId: check_auth_retrieve
+      description: Verifica se o usuário está autenticado
+      summary: Verificar autenticação
+      tags:
+      - Autenticação
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  authenticated:
+                    type: boolean
+                  username:
+                    type: string
+                    nullable: true
+          description: ''
+  /api/login/:
+    post:
+      operationId: login_create
+      description: Autentica um usuário e inicia sessão
+      summary: Login de usuário
+      tags:
+      - Autenticação
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  example: admin
+                password:
+                  type: string
+                  example: senha123
+            examples:
+              LoginBem-sucedido:
+                value:
+                  username: admin
+                  password: senha123
+                summary: Login bem-sucedido
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                    example: Login realizado com sucesso
+              examples:
+                RespostaDeSucesso:
+                  value:
+                    detail: Login realizado com sucesso
+                  summary: Resposta de sucesso
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                    example: Credenciais inválidas
+          description: ''
+  /api/logout/:
+    post:
+      operationId: logout_create
+      description: Encerra a sessão do usuário atual
+      summary: Logout de usuário
+      tags:
+      - Autenticação
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                    example: Logout realizado com sucesso
+          description: ''
+  /api/salas/:
+    get:
+      operationId: salas_list
+      tags:
+      - salas
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Sala'
+          description: ''
+    post:
+      operationId: salas_create
+      tags:
+      - salas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Sala'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Sala'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Sala'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sala'
+          description: ''
+  /api/status/:
+    get:
+      operationId: status_list
+      tags:
+      - status
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Status'
+          description: ''
+    post:
+      operationId: status_create
+      tags:
+      - status
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Status'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Status'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Status'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+          description: ''
+  /api/unidades/:
+    get:
+      operationId: unidades_list
+      tags:
+      - unidades
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Unidade'
+          description: ''
+    post:
+      operationId: unidades_create
+      tags:
+      - unidades
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Unidade'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Unidade'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Unidade'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unidade'
+          description: ''
+components:
+  schemas:
+    Bem:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nome:
+          type: string
+          maxLength: 200
+        tombo:
+          type: string
+          maxLength: 50
+        criado_em:
+          type: string
+          format: date-time
+          readOnly: true
+        atualizado_em:
+          type: string
+          format: date-time
+          readOnly: true
+        categoria:
+          type: integer
+          nullable: true
+        unidade:
+          type: integer
+        sala:
+          type: integer
+          nullable: true
+        status:
+          type: integer
+          nullable: true
+      required:
+      - atualizado_em
+      - criado_em
+      - id
+      - nome
+      - tombo
+      - unidade
+    Categoria:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nome:
+          type: string
+          maxLength: 100
+        descricao:
+          type: string
+      required:
+      - id
+      - nome
+    PatchedBem:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nome:
+          type: string
+          maxLength: 200
+        tombo:
+          type: string
+          maxLength: 50
+        criado_em:
+          type: string
+          format: date-time
+          readOnly: true
+        atualizado_em:
+          type: string
+          format: date-time
+          readOnly: true
+        categoria:
+          type: integer
+          nullable: true
+        unidade:
+          type: integer
+        sala:
+          type: integer
+          nullable: true
+        status:
+          type: integer
+          nullable: true
+    Sala:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nome:
+          type: string
+          maxLength: 120
+        unidade:
+          type: integer
+      required:
+      - id
+      - nome
+      - unidade
+    Status:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nome:
+          type: string
+          maxLength: 100
+        descricao:
+          type: string
+      required:
+      - id
+      - nome
+    Unidade:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nome:
+          type: string
+          maxLength: 120
+        endereco:
+          type: string
+          maxLength: 200
+      required:
+      - id
+      - nome
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+tags:
+- name: Autenticação
+  description: Endpoints de login/logout
+- name: Unidades
+  description: Gestão de unidades organizacionais
+- name: Salas
+  description: Gestão de salas físicas
+- name: Categorias
+  description: Gestão de categorias de bens
+- name: Status
+  description: Gestão de status dos bens
+- name: Bens
+  description: CRUD completo de bens patrimoniais

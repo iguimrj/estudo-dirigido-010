@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'core',
     'rest_framework',
+    'drf_spectacular',
 ]
 
 MIDDLEWARE = [
@@ -117,3 +118,29 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+REST_FRAMEWORK = {
+"DEFAULT_PERMISSION_CLASSES": [
+"rest_framework.permissions.AllowAny"
+],
+"DEFAULT_AUTHENTICATION_CLASSES": [
+"rest_framework.authentication.SessionAuthentication",
+"rest_framework.authentication.BasicAuthentication",
+],
+"DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+SPECTACULAR_SETTINGS = {
+"TITLE": "PATRI-TECH API",
+"DESCRIPTION": "API do sistema de inventário patrimonial",
+"VERSION": "1.0.0",
+"SERVE_INCLUDE_SCHEMA": False,
+'TAGS': [
+        {'name': 'Autenticação', 'description': 'Endpoints de login/logout'},
+        {'name': 'Unidades', 'description': 'Gestão de unidades organizacionais'},
+        {'name': 'Salas', 'description': 'Gestão de salas físicas'},
+        {'name': 'Categorias', 'description': 'Gestão de categorias de bens'},
+        {'name': 'Status', 'description': 'Gestão de status dos bens'},
+        {'name': 'Bens', 'description': 'CRUD completo de bens patrimoniais'},
+    ],
+}
