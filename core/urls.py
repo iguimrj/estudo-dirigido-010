@@ -11,12 +11,12 @@ from .views import (
 )
 
 urlpatterns = [
-    path("unidades/", UnidadeListCreate.as_view()),
-    path("salas/", SalaListCreate.as_view()),
+    path("unidade/", UnidadeListCreate.as_view()),
+    path("sala/", SalaListCreate.as_view()),
     path("status/", StatusListCreate.as_view()),
-    path("bens/", BemListCreate.as_view()),
-    path("bens/<int:pk>/", BemDetail.as_view()),
-    path("categorias/", CategoriaListCreate.as_view()),
+    path("bem/", BemListCreate.as_view()),
+    path("bem/<int:pk>/", BemDetail.as_view()),
+    path("categoria/", CategoriaListCreate.as_view()),
     path("login/", api_login),
      # Autenticação
     path('login/', views.api_login, name='api-login'),
@@ -24,10 +24,10 @@ urlpatterns = [
     path('check-auth/', views.check_auth, name='check-auth'),
     
     # CRUDs
-    path('unidades/', views.UnidadeListCreate.as_view(), name='unidade-list'),
-    path('salas/', views.SalaListCreate.as_view(), name='sala-list'),
+    path('unidade/', views.UnidadeListCreate.as_view(), name='unidade-list'),
+    path('sala/', views.SalaListCreate.as_view(), name='sala-list'),
     path('status/', views.StatusListCreate.as_view(), name='status-list'),
-    path('categorias/', views.CategoriaListCreate.as_view(), name='categoria-list'),
-    path('bens/', views.BemListCreate.as_view(), name='bem-list'),
-    path('bens/<int:pk>/', views.BemDetail.as_view(), name='bem-detail'),
+    path('categoria/', views.CategoriaListCreate.as_view(), name='categoria-list'),
+    path('bem/', views.BemListCreate.as_view(), name='bem-list'),
+    path('bem/<int:pk>/', views.BemDetail.as_view(), name='bem-detail'),
 ]

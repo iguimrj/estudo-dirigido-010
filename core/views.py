@@ -124,13 +124,13 @@ def api_login(request):
 # 2. VIEW DE UNIDADES
 @extend_schema_view(
     list=extend_schema(
-        tags=['Unidades'],
+        tags=['Unidade'],
         summary="Listar todas as unidades",
         description="Retorna uma lista de todas as unidades organizacionais",
         responses={200: UnidadeSerializer(many=True)}
     ),
     create=extend_schema(
-        tags=['Unidades'],
+        tags=['Unidade'],
         summary="Criar nova unidade",
         description="Cria uma nova unidade organizacional",
         request=UnidadeSerializer,
@@ -145,7 +145,7 @@ class UnidadeListCreate(generics.ListCreateAPIView):
 # 3. VIEW DE SALAS
 @extend_schema_view(
     list=extend_schema(
-        tags=['Salas'],
+        tags=['Sala'],
         summary="Listar todas as salas",
         description="Retorna uma lista de todas as salas físicas",
         parameters=[
@@ -159,7 +159,7 @@ class UnidadeListCreate(generics.ListCreateAPIView):
         responses={200: SalaSerializer(many=True)}
     ),
     create=extend_schema(
-        tags=['Salas'],
+        tags=['Sala'],
         summary="Criar nova sala",
         description="Cria uma nova sala física",
         request=SalaSerializer,
@@ -195,7 +195,7 @@ class StatusListCreate(generics.ListCreateAPIView):
 # 5. VIEW DE BENS
 @extend_schema_view(
     list=extend_schema(
-        tags=['Bens'],
+        tags=['Bem'],
         summary="Listar todos os bens",
         description="Retorna uma lista de todos os bens patrimoniais com filtros opcionais",
         parameters=[
@@ -221,7 +221,7 @@ class StatusListCreate(generics.ListCreateAPIView):
         responses={200: BemSerializer(many=True)}
     ),
     create=extend_schema(
-        tags=['Bens'],
+        tags=['Bem'],
         summary="Criar novo bem",
         description="Cadastra um novo bem patrimonial",
         request=BemSerializer,
@@ -241,27 +241,27 @@ class BemListCreate(generics.ListCreateAPIView):
 
 @extend_schema_view(
     retrieve=extend_schema(
-        tags=['Bens'],
+        tags=['Bem'],
         summary="Detalhes de um bem",
         description="Retorna os detalhes completos de um bem específico",
         responses={200: BemSerializer}
     ),
     update=extend_schema(
-        tags=['Bens'],
+        tags=['Bem'],
         summary="Atualizar bem",
         description="Atualiza todas as informações de um bem",
         request=BemSerializer,
         responses={200: BemSerializer}
     ),
     partial_update=extend_schema(
-        tags=['Bens'],
+        tags=['Bem'],
         summary="Atualizar parcialmente um bem",
         description="Atualiza apenas alguns campos de um bem",
         request=BemSerializer,
         responses={200: BemSerializer}
     ),
     destroy=extend_schema(
-        tags=['Bens'],
+        tags=['Bem'],
         summary="Excluir bem",
         description="Remove permanentemente um bem do sistema",
         responses={204: None}
@@ -277,13 +277,13 @@ class BemDetail(generics.RetrieveUpdateDestroyAPIView):
 # 6. VIEW DE CATEGORIAS
 @extend_schema_view(
     list=extend_schema(
-        tags=['Categorias'],
+        tags=['Categoria'],
         summary="Listar todas as categorias",
         description="Retorna uma lista de todas as categorias de bens",
         responses={200: CategoriaSerializer(many=True)}
     ),
     create=extend_schema(
-        tags=['Categorias'],
+        tags=['Categoria'],
         summary="Criar nova categoria",
         description="Cria uma nova categoria para classificação de bens",
         request=CategoriaSerializer,

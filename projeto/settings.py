@@ -105,13 +105,13 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'pt-br'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/Sao_Paulo'
 
-USE_I18N = True
-
-USE_TZ = True
+USE_I18N = True  # Habilitar internacionalização
+USE_L10N = True  # Habilitar localização
+USE_TZ = True    # Habilitar suporte a timezone
 
 
 # Static files (CSS, JavaScript, Images)
@@ -137,10 +137,10 @@ SPECTACULAR_SETTINGS = {
 "SERVE_INCLUDE_SCHEMA": False,
 'TAGS': [
         {'name': 'Autenticação', 'description': 'Endpoints de login/logout'},
-        {'name': 'Unidades', 'description': 'Gestão de unidades organizacionais'},
-        {'name': 'Salas', 'description': 'Gestão de salas físicas'},
-        {'name': 'Categorias', 'description': 'Gestão de categorias de bens'},
+        {'name': 'Unidade', 'description': 'Gestão de unidades organizacionais'},
+        {'name': 'Sala', 'description': 'Gestão de salas físicas'},
+        {'name': 'Categoria', 'description': 'Gestão de categorias de bens'},
         {'name': 'Status', 'description': 'Gestão de status dos bens'},
-        {'name': 'Bens', 'description': 'CRUD completo de bens patrimoniais'},
+        {'name': 'Bem', 'description': 'CRUD completo de bens patrimoniais'},
     ],
 }
